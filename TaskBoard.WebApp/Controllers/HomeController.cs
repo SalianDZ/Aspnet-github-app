@@ -29,7 +29,7 @@ namespace TaskBoard.WebApp.Controllers
             var tasksCounts = new List<HomeBoardModel>();
             foreach (var boardName in taskBoards)
             {
-                var tasksInBoard = this.dbContext.Tasks.Where(t => t.Board.Name == boardName).Count();
+                var tasksInBoard = this.dbContext.Tasks.Where(t => t.Board.Name == boardName).ToList().Count();
                 tasksCounts.Add(new HomeBoardModel()
                 {
                     BoardName = boardName,

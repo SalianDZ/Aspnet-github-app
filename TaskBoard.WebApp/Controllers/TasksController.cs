@@ -32,11 +32,12 @@ namespace TaskBoard.WebApp.Controllers
                     Id = t.Id,
                     Title = t.Title,
                     Description = t.Description,
-                    CreatedOn = t.CreatedOn.ToString("dd/MM/yyyy HH:mm"),
+                    CreatedOn = t.CreatedOn.ToString("dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture),
                     Board = t.Board.Name,
                     Owner = t.Owner.UserName
                 })
                 .FirstOrDefault();
+
 
             if (task == null)
             {
@@ -83,7 +84,7 @@ namespace TaskBoard.WebApp.Controllers
             this.dbContext.Tasks.Add(task);
             this.dbContext.SaveChanges();
 
-            var boards = this.dbContext.Boards.ToList();
+            var boards = this.dbContext.Boards;
 
             return RedirectToAction("All", "Boards");
         }
@@ -219,8 +220,7 @@ namespace TaskBoard.WebApp.Controllers
                     Title = t.Title,
                     Description = t.Description,
                     Owner = t.Owner.UserName
-                })
-                .ToList();
+                }).ToList();
 
             var keyword = model.Keyword == null ? string.Empty : model.Keyword.Trim().ToLower();
             if (!String.IsNullOrEmpty(keyword) && !String.IsNullOrEmpty(keyword))
@@ -242,8 +242,7 @@ namespace TaskBoard.WebApp.Controllers
                 {
                     Id = b.Id,
                     Name = b.Name
-                })
-                .ToList();
+                });
 
         private string GetUserId()
             => this.User.FindFirstValue(ClaimTypes.NameIdentifier);
